@@ -369,8 +369,7 @@ void FS_calculate_intermediate_velocity_vectorised_2d(PointStructure* myPointStr
     # pragma acc parallel loop gang vector default(present)
     for (int i = 0; i < myPointStruct->num_nodes; i++){
         if (myPointStruct->boundary_tag[i] && !myPointStruct->corner_tag[i]){
-            if (myPointStruct->node_bc[i].type == BC_VELOCITY_INLET 
-                    || myPointStruct->node_bc[i].type == BC_WALL){
+            if (myPointStruct->node_bc[i].type == BC_VELOCITY_INLET){
                 // Strict physical conditions for inlets and walls
                 field->u_new[i] = myPointStruct->node_bc[i].u;
                 field->v_new[i] = myPointStruct->node_bc[i].v;
